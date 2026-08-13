@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>Deep Research</h1>
+          <p>多 Agent 深度研究</p>
+        </div>
+      </div>
+      <button id="newSessionBtn" class="ghost-btn" type="button">新研究</button>
+      <div class="sidebar-meta">
+        <div id="healthStatus" class="pill muted">检查配置…</div>
+        <ol id="stageList" class="stages">
+          <li data-stage="clarify">澄清</li>
+          <li data-stage="brief">任务书</li>
+          <li data-stage="research">调研</li>
+          <li data-stage="write">报告</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="chatPanel" class="chat-panel">
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <textarea
+            id="input"
+            rows="2"
+            placeholder="输入研究问题，例如：对比 Claude、GPT 与 Gemini 的推理能力差异…"
+            required
+          ></textarea>
+          <button id="sendBtn" type="submit">开始研究</button>
+        </form>
+      </section>
+
+      <section id="reportPanel" class="report-panel hidden">
+        <header class="report-header">
+          <h2>研究报告</h2>
+          <div class="report-actions">
+            <button id="copyBtn" type="button" class="ghost-btn">复制</button>
+            <button id="downloadBtn" type="button" class="ghost-btn">下载 .md</button>
+          </div>
+        </header>
+        <article id="reportContent" class="report-content markdown-body"></article>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
